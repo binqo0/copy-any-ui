@@ -57,6 +57,7 @@ ppmori|Manrope
 aeonik|Manrope
 garnett|Manrope
 productsans|Google Sans
+calibri|Carlito
 georgia|Source Serif 4
 times|Source Serif 4
 timesnewroman|Source Serif 4
@@ -66,6 +67,7 @@ tiemposheadline|Fraunces
 lyon|Source Serif 4
 publico|Source Serif 4
 signifier|Source Serif 4
+cambria|Caladea
 freighttext|Source Serif 4
 canela|Fraunces
 gtsectra|Fraunces
