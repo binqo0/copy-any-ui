@@ -128,7 +128,7 @@ pub const DARK: Names = Names {
     muted_foreground: &["muted-foreground-dark", "on-dark-muted", "on-dark-mute", "on-dark-soft"],
     accent: &[],
     destructive: &["destructive-dark", "error-dark", "danger-dark"],
-    border: &["border-dark", "hairline-dark"],
+    border: &["border-dark", "hairline-dark", "divider-dark"],
     input: &["input-dark", "input-border-dark", "hairline-strong-dark", "border-strong-dark"],
     ring: &[],
     sidebar: &[],

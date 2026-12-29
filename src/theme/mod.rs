@@ -513,21 +513,29 @@ mod tests {
     use super::*;
     use crate::resolve_design;
 
-    fn light(colors: &str) -> ModeTheme {
+    fn theme(colors: &str) -> Theme {
         let file = format!(
             "---\nversion: alpha\nname: Test\ncolors:\n  primary: \"#533afd\"\n  canvas: \"#ffffff\"\n  ink: \"#0d253d\"\n{colors}---\n\n## Overview\nA test.\n"
         );
-        map_theme(&resolve_design(&file, None).system).light
+        map_theme(&resolve_design(&file, None).system)
     }
 
     #[test]
     fn takes_the_field_border_from_its_own_token() {
         for name in ["hairline-input", "field-border", "hairline-field"] {
-            let theme = light(&format!(
+            let theme = theme(&format!(
                 "  hairline: \"#e3e8ee\"\n  hairline-strong: \"#c3c9d1\"\n  {name}: \"#a8c3de\"\n"
-            ));
+            ))
+            .light;
             assert_eq!(theme.get("input").source, Source::Token(format!("colors.{name}")));
             assert_eq!(theme.get("border").source, Source::Token("colors.hairline".into()));
         }
+    }
+
+    #[test]
+    fn takes_the_dark_border_from_divider_dark() {
+        let theme = theme("  hairline: \"#e3e8ee\"\n  divider-dark: \"#1f2937\"\n");
+        assert_eq!(theme.dark.get("border").source, Source::Token("colors.divider-dark".into()));
+        assert_eq!(theme.light.get("border").source, Source::Token("colors.hairline".into()));
     }
 }
